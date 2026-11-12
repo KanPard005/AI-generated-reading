@@ -1,117 +1,119 @@
 /* ==========================================================================
    Reading Room — main stylesheet
-   Fonts: IBM Plex Sans (body), IBM Plex Serif (display), IBM Plex Mono (code)
+   Fonts: Literata (article prose + display), IBM Plex Sans (UI), IBM Plex Mono (code)
    ========================================================================== */
 
 :root {
   --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --font-serif: "Literata", Georgia, "Times New Roman", serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --bg: #fbfaf7;
-  --surface: #ffffff;
-  --surface-2: #f3f1ec;
-  --text: #1b1c1e;
-  --text-2: #4a4e55;
-  --muted: #6b7079;
-  --border: #e5e2da;
-  --border-strong: #d2cec4;
-  --accent: #0f62fe;
-  --accent-soft: rgba(15, 98, 254, 0.09);
-  --focus: #0f62fe;
-  --shadow: 0 1px 2px rgba(20, 20, 20, 0.05), 0 8px 24px rgba(20, 20, 20, 0.08);
+  /* e-ink paper: warm off-white, near-black ink, greyscale UI */
+  --bg: #f3f2ec;
+  --surface: #f3f2ec;
+  --surface-2: #e9e7df;
+  --text: #141414;
+  --text-2: #2e2e2e;
+  --muted: #5c5c58;
+  --border: #d3d0c7;
+  --border-strong: #8f8d86;
+  --accent: #141414;
+  --accent-soft: rgba(20, 20, 20, 0.07);
+  --focus: #141414;
+  --shadow: none;
 
-  --topic-science: #198038;
-  --topic-philosophy: #8a3ffc;
-  --topic-finance: #b28600;
-  --topic-default: #6f6f6f;
+  --topic-science: #3a3a3a;
+  --topic-philosophy: #3a3a3a;
+  --topic-finance: #3a3a3a;
+  --topic-default: #3a3a3a;
 
-  --hl-yellow: rgba(241, 194, 27, 0.38);
-  --hl-green: rgba(66, 190, 101, 0.30);
-  --hl-blue: rgba(69, 137, 255, 0.26);
-  --hl-pink: rgba(255, 126, 182, 0.32);
-  --sw-yellow: #f1c21b;
-  --sw-green: #42be65;
-  --sw-blue: #4589ff;
-  --sw-pink: #ff7eb6;
+  /* highlights: muted, colour-e-ink-like tints */
+  --hl-yellow: rgba(214, 186, 92, 0.34);
+  --hl-green: rgba(128, 160, 120, 0.30);
+  --hl-blue: rgba(120, 146, 176, 0.30);
+  --hl-pink: rgba(186, 132, 146, 0.30);
+  --sw-yellow: #c9ad55;
+  --sw-green: #7f9c78;
+  --sw-blue: #7890ad;
+  --sw-pink: #b58591;
 
-  /* syntax */
-  --code-bg: #f5f3ee;
-  --syn-comment: #6f7781;
-  --syn-keyword: #8a3ffc;
-  --syn-string: #198038;
-  --syn-number: #b45309;
-  --syn-func: #0f62fe;
-  --syn-builtin: #a2191f;
-  --syn-type: #005d5d;
+  /* syntax: greyscale, weight/italic carry meaning */
+  --code-bg: #eae8e0;
+  --syn-comment: #77756f;
+  --syn-keyword: #141414;
+  --syn-string: #3f3f3c;
+  --syn-number: #3f3f3c;
+  --syn-func: #141414;
+  --syn-builtin: #2e2e2e;
+  --syn-type: #2e2e2e;
 
-  --measure: 42rem;
-  --radius: 10px;
+  --measure: 40rem;
+  --radius: 2px;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #131416;
-    --surface: #1b1c1f;
-    --surface-2: #222327;
-    --text: #e8e7e3;
-    --text-2: #c4c4c0;
-    --muted: #9a9ea6;
-    --border: #2d2f33;
-    --border-strong: #3c3f44;
-    --accent: #78a9ff;
-    --accent-soft: rgba(120, 169, 255, 0.12);
-    --focus: #78a9ff;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.45);
-    --topic-science: #42be65;
-    --topic-philosophy: #a56eff;
-    --topic-finance: #f1c21b;
-    --topic-default: #a8a8a8;
-    --hl-yellow: rgba(241, 194, 27, 0.30);
-    --hl-green: rgba(66, 190, 101, 0.28);
-    --hl-blue: rgba(69, 137, 255, 0.32);
-    --hl-pink: rgba(255, 126, 182, 0.30);
-    --code-bg: #1f2024;
-    --syn-comment: #8d939c;
-    --syn-keyword: #be95ff;
-    --syn-string: #6fdc8c;
-    --syn-number: #ffb784;
-    --syn-func: #78a9ff;
-    --syn-builtin: #ff8389;
-    --syn-type: #3ddbd9;
+    --bg: #161615;
+    --surface: #161615;
+    --surface-2: #1f1f1d;
+    --text: #e4e2dc;
+    --text-2: #c9c7c0;
+    --muted: #96948d;
+    --border: #2f2f2c;
+    --border-strong: #5e5d58;
+    --accent: #e4e2dc;
+    --accent-soft: rgba(228, 226, 220, 0.09);
+    --focus: #e4e2dc;
+    --shadow: none;
+    --topic-science: #bdbbb4;
+    --topic-philosophy: #bdbbb4;
+    --topic-finance: #bdbbb4;
+    --topic-default: #bdbbb4;
+    --hl-yellow: rgba(201, 173, 85, 0.30);
+    --hl-green: rgba(127, 156, 120, 0.30);
+    --hl-blue: rgba(120, 144, 173, 0.32);
+    --hl-pink: rgba(181, 133, 145, 0.30);
+    --code-bg: #1d1d1b;
+    --syn-comment: #85837d;
+    --syn-keyword: #e4e2dc;
+    --syn-string: #b5b3ac;
+    --syn-number: #b5b3ac;
+    --syn-func: #e4e2dc;
+    --syn-builtin: #c9c7c0;
+    --syn-type: #c9c7c0;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #131416;
-  --surface: #1b1c1f;
-  --surface-2: #222327;
-  --text: #e8e7e3;
-  --text-2: #c4c4c0;
-  --muted: #9a9ea6;
-  --border: #2d2f33;
-  --border-strong: #3c3f44;
-  --accent: #78a9ff;
-  --accent-soft: rgba(120, 169, 255, 0.12);
-  --focus: #78a9ff;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.45);
-  --topic-science: #42be65;
-  --topic-philosophy: #a56eff;
-  --topic-finance: #f1c21b;
-  --topic-default: #a8a8a8;
-  --hl-yellow: rgba(241, 194, 27, 0.30);
-  --hl-green: rgba(66, 190, 101, 0.28);
-  --hl-blue: rgba(69, 137, 255, 0.32);
-  --hl-pink: rgba(255, 126, 182, 0.30);
-  --code-bg: #1f2024;
-  --syn-comment: #8d939c;
-  --syn-keyword: #be95ff;
-  --syn-string: #6fdc8c;
-  --syn-number: #ffb784;
-  --syn-func: #78a9ff;
-  --syn-builtin: #ff8389;
-  --syn-type: #3ddbd9;
+  --bg: #161615;
+  --surface: #161615;
+  --surface-2: #1f1f1d;
+  --text: #e4e2dc;
+  --text-2: #c9c7c0;
+  --muted: #96948d;
+  --border: #2f2f2c;
+  --border-strong: #5e5d58;
+  --accent: #e4e2dc;
+  --accent-soft: rgba(228, 226, 220, 0.09);
+  --focus: #e4e2dc;
+  --shadow: none;
+  --topic-science: #bdbbb4;
+  --topic-philosophy: #bdbbb4;
+  --topic-finance: #bdbbb4;
+  --topic-default: #bdbbb4;
+  --hl-yellow: rgba(201, 173, 85, 0.30);
+  --hl-green: rgba(127, 156, 120, 0.30);
+  --hl-blue: rgba(120, 144, 173, 0.32);
+  --hl-pink: rgba(181, 133, 145, 0.30);
+  --code-bg: #1d1d1b;
+  --syn-comment: #85837d;
+  --syn-keyword: #e4e2dc;
+  --syn-string: #b5b3ac;
+  --syn-number: #b5b3ac;
+  --syn-func: #e4e2dc;
+  --syn-builtin: #c9c7c0;
+  --syn-type: #c9c7c0;
   color-scheme: dark;
 }
 
@@ -244,7 +246,7 @@ a.tag:hover { color: var(--text); border-color: var(--border-strong); }
 .brief > div { padding: 0 .9rem .3rem; }
 
 /* ---------- prose ---------- */
-.article-body { font-size: 1.0625rem; line-height: 1.72; }
+.article-body { font-family: var(--font-serif); font-size: 1.0625rem; line-height: 1.7; font-optical-sizing: auto; }
 .article-body > * + * { margin-top: 1.1em; }
 .article-body p { margin: 0; text-wrap: pretty; }
 .article-body p + p { margin-top: 1.05em; }
@@ -555,3 +557,46 @@ mark.ann.active { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 55%, tr
   .article-shell { display: block; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ==========================================================================
+   E-ink overrides — flat, monochrome, no motion
+   ========================================================================== */
+body *:not(.dot):not(.ann-swatch), body *::before, body *::after { border-radius: 2px !important; }
+.dot, .ann-swatch::before { border-radius: 50% !important; }
+*, *::before, *::after { box-shadow: none; transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+.site-header { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom-color: var(--border-strong); }
+.site-footer, .footnotes { border-top-color: var(--border-strong); }
+.brand__mark { background: var(--text); box-shadow: none; }
+
+/* links: ink with an underline, like print */
+a { color: var(--text); text-decoration-color: var(--border-strong); }
+a:hover { text-decoration-color: var(--text); }
+
+/* buttons: ink outline, inverted when primary */
+.btn { background: var(--text); border-color: var(--text); color: var(--bg); }
+:root[data-theme="dark"] .btn { color: var(--bg); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn { color: var(--bg); } }
+.btn:hover { filter: none; background: var(--text-2); }
+:root .btn[aria-pressed="true"] { background: var(--surface-2); color: var(--text); border-color: var(--text); }
+.icon-btn { background: transparent; }
+.icon-btn:hover { border-color: var(--text); }
+.badge--read, .badge--notes { color: var(--text); border-color: var(--border-strong); background: transparent; }
+
+/* callouts: hairline rules instead of tinted cards */
+.note, .key, .warning, .theorem, .definition, .proof, .example, .aside, .formula {
+  background: transparent; border: 0; border-left: 2px solid var(--text); padding: .2em 0 .2em 1.1em;
+}
+.article-body blockquote.note, .article-body blockquote.key, .article-body blockquote.warning, .article-body blockquote.theorem,
+.article-body blockquote.definition, .article-body blockquote.proof, .article-body blockquote.example, .article-body blockquote.aside, .article-body blockquote.formula { padding: .2em 0 .2em 1.1em; border-left: 2px solid var(--text); color: var(--text); }
+.article-body blockquote.proof { border-left: 2px dashed var(--border-strong); }
+.article-body blockquote.aside { border-left-color: var(--border-strong); color: var(--text-2); }
+.proof { border-left-style: dashed; border-left-color: var(--border-strong); }
+.aside { border-left-color: var(--border-strong); background: transparent; }
+.article-body blockquote.epigraph { border-left-color: var(--text); }
+.meta__time { background: transparent; border: 1px solid var(--border); }
+.flow-box--accent { border-color: var(--text); background: transparent; }
+.progress span { background: var(--text); }
+.toc li a.active { border-left-color: var(--text); }
+.article-body pre, :not(pre) > code { border-color: var(--border); }
+.syn-comment, .highlight .c, .highlight .c1, .highlight .cm { font-style: italic; }
+.highlight .k, .highlight .kd, .highlight .kn, .highlight .nf { font-weight: 600; }
