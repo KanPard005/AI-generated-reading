@@ -27,6 +27,8 @@ references:
     note: "Proves emergence of consensus among forward-looking Bayesian agents via the imitation principle and martingale convergence."
   - title: "Golub & Jackson (2010). Naïve Learning in Social Networks and the Wisdom of Crowds. American Economic Journal: Microeconomics 2(1), 112–149."
     note: "Characterizes when DeGroot consensus converges to the truth: if and only if the maximum social influence vanishes."
+  - title: "Acemoglu, Ozdaglar & ParandehGheibi (2010). Spread of (Mis)Information in Social Networks. Games and Economic Behavior 70(2), 194–227."
+    note: "Shows how stubborn agents holding conflicting opinions prevent consensus and induce persistent polarization."
   - title: "Acemoglu, Dahleh, Lobel & Ozdaglar (2011). Bayesian Learning in Social Networks. Review of Economic Studies 78(4), 1201–1236."
     note: "Generalizes sequential Bayesian learning to arbitrary observation networks; introduces the expanding observations condition."
   - title: "Acemoglu & Ozdaglar (2011). Opinion Dynamics and Learning in Social Networks. Dynamic Games and Applications 1(1), 3–49."
@@ -85,7 +87,7 @@ Always separate **agreement** from **accuracy**. A society can easily reach unan
 
 In Bayesian models with discrete actions, the decisive property of $$F_\theta$$ is whether an agent can occasionally receive an *arbitrarily strong* signal.
 
-> **Definition (Bounded vs. Unbounded Private Beliefs; Smith & Sørensen, 2000).** For binary $$\theta$$ with equal prior, let $$[\underline{\beta}, \overline{\beta}]$$ be the convex hull of the support of $$p(s)$$. Private beliefs are **bounded** if $$0 < \underline{\beta} \le \overline{\beta} < 1$$ (equivalently, $$|\ell(s)|$$ is bounded), and **unbounded** if $$\underline{\beta} = 0$$ and $$\overline{\beta} = 1$$ (as with Gaussian signals $$s_i \sim \mathcal{N}(\theta, \sigma^2)$$).
+> **Definition (Bounded vs. Unbounded Private Beliefs; Smith & Sørensen, 2000).** For binary $$\theta$$ with equal prior, let $$[\underline{\beta}, \overline{\beta}]$$ be the convex hull of the support of $$p(s)$$. Private beliefs are **bounded** if $$0 < \underline{\beta} \le \overline{\beta} < 1$$ (equivalently, $$\lvert \ell(s) \rvert$$ is bounded), and **unbounded** if $$\underline{\beta} = 0$$ and $$\overline{\beta} = 1$$ (as with Gaussian signals $$s_i \sim \mathcal{N}(\theta, \sigma^2)$$).
 {: .definition}
 
 When agents observe only **binary actions** rather than raw signals, an agent whose social prior is already 0.99 will ignore a bounded signal that only shifts odds by a factor of 3. The moment her action stops depending on her private signal, her choice transmits **zero new information** to everyone behind her. Unbounded signals prevent this freeze: no matter how confident the public belief, a sufficiently strong signal can always overturn it.
@@ -151,7 +153,8 @@ Thus **consensus is guaranteed, yet asymptotic learning fails**: even with infin
   "encoding": {
     "x": {"field": "p", "type": "quantitative", "title": "Private signal accuracy p"},
     "y": {"field": "Probability", "type": "quantitative", "title": "Long-run probability", "scale": {"domain": [0, 1]}},
-    "color": {"field": "Outcome", "type": "nominal"}
+    "color": {"field": "Outcome", "type": "nominal"},
+    "strokeDash": {"field": "Outcome", "type": "nominal"}
   }
 }
 </script>
@@ -232,7 +235,7 @@ Compare a **Star / Royal Family** (everyone observes a central hub or small cliq
 > **Definition (Egalitarian Network; Mossel, Sly & Tamuz, 2015).** A sequence of strongly connected graphs $$(G_n)$$ is **$$(d, L)$$-egalitarian** if every node has out-degree at most d, and whenever i observes j, there is a directed path from j back to i of length at most L (every undirected graph of max degree d is $$(d, 1)$$-egalitarian).
 {: .definition}
 
-> **Theorem 4 (Topology and Asymptotic Learning; Mossel, Sly & Tamuz, 2015).** With i.i.d. non-trivial (even **bounded**) private signals, repeated Bayesian learning on any sequence of $$(d, L)$$-egalitarian graphs with $$|V(G_n)| \to \infty$$ achieves **asymptotic learning**:
+> **Theorem 4 (Topology and Asymptotic Learning; Mossel, Sly & Tamuz, 2015).** With i.i.d. non-trivial (even **bounded**) private signals, repeated Bayesian learning on any sequence of $$(d, L)$$-egalitarian graphs with $$\lvert V(G_n) \rvert \to \infty$$ achieves **asymptotic learning**:
 >
 > $$
 > \lim_{n \to \infty} \Pr(a_\infty^{(n)} = \theta) = 1.
@@ -286,7 +289,7 @@ Does persuasion bias destroy accuracy? Suppose initial beliefs are independent, 
 > If $$\max_i s_i^{(n)} \to 0$$, the variance vanishes and Chebyshev's inequality yields $$x_\infty^{(n)} \xrightarrow{p} \mu$$. Conversely, if some agent retains weight $$s_{i^*}^{(n)} \ge c > 0$$ along a subsequence, then $$\operatorname{Var}(x_\infty^{(n)}) \ge \underline{\sigma}^2 c^2 > 0$$ and her independent noise prevents concentration at $$\mu$$.
 {: .proof}
 
-> **Example 2 (Star vs. Balanced Graphs).** On an undirected graph with equal neighbor weights $$T_{ij} = 1/d_i$$, the stationary distribution is proportional to degree: $$s_i = d_i / \sum_j d_j$$.
+> **Example 2 (Star vs. Balanced Graphs).** On a connected undirected graph with uniform self-weight $$\alpha \in (0, 1)$$ (ensuring aperiodicity) and equal neighbor weights $$T_{ij} = (1 - \alpha)/d_i$$ for neighbors $$j$$ of $$i$$, the stationary distribution is proportional to degree: $$s_i = d_i / \sum_j d_j$$.
 >
 > - **Star graph:** The hub has $$d_1 = n - 1$$ and leaves have $$d_j = 1$$, so $$s_1 = 1/2$$ for all n. Even with a million agents, the hub keeps 50% of the final weight: **not wise**.
 > - **d-regular or Erdős–Rényi graph $$G(n, p)$$ ($$np \gg \log n$$):** Degrees concentrate around $$np$$, so $$\max_i s_i = O(1/n) \to 0$$: **wise**, despite full naïveté.
@@ -294,7 +297,7 @@ Does persuasion bias destroy accuracy? Suppose initial beliefs are independent, 
 
 ### Homophily and convergence speed
 
-What if a society is **homophilous**—two equal groups placing weight $$1 - \delta$$ within-group and only $$\delta$$ across-group? Because influence stays balanced ($$s_i = 1/n$$), the crowd is still **wise**. However, **Golub and Jackson (2012)** showed that homophily slows convergence dramatically: the error decays as $$O(|\lambda_2(T)|^t)$$, where $$\lambda_2(T) = 1 - 2\delta$$ is the second-largest eigenvalue. As $$\delta \to 0$$, each group forms a temporary echo chamber that takes $$O(1/\delta)$$ rounds to dissolve.
+What if a society is **homophilous**—two equal groups placing weight $$1 - \delta$$ within-group and only $$\delta$$ across-group? Because influence stays balanced ($$s_i = 1/n$$), the crowd is still **wise**. However, **Golub and Jackson (2012)** showed that homophily slows convergence dramatically: the error decays as $$O(\lvert \lambda_2(T) \rvert^t)$$, where $$\lambda_2(T) = 1 - 2\delta$$ is the second-largest eigenvalue. As $$\delta \to 0$$, each group forms a temporary echo chamber that takes $$O(1/\delta)$$ rounds to dissolve.
 
 Explore this contrast interactively below: compare the **Star** (fast consensus, *wrong* limit), **Two-Cluster** (slow consensus, accurate limit), and **Ring / Random** graphs.
 
@@ -311,7 +314,7 @@ Explore this contrast interactively below: compare the **Star** (fast consensus,
 <button id="sl-step" type="button" class="btn btn--ghost">Step +1</button>
 <button id="sl-run" type="button" class="btn btn--ghost">Run 30 steps</button>
 </div>
-<canvas id="sl-cv" height="250"></canvas>
+<canvas id="sl-cv" role="img" aria-label="DeGroot opinion trajectories over time for 24 agents"></canvas>
 <output id="sl-out" aria-live="polite"></output>
 <p class="chart-caption">DeGroot trajectories \(x_i(t)\) for \(n = 24\) agents with \(x_i(0) \sim \mathcal{N}(0, 1)\) around true state \(\mu = 0\) (dashed). The Star collapses rapidly to a biased limit dominated by the hub; Two-Cluster forms echo chambers before converging near \(\mu = 0\).</p>
 </div>
@@ -423,15 +426,14 @@ Explore this contrast interactively below: compare the **Star** (fast consensus,
 
   function draw() {
     const dpr = window.devicePixelRatio || 1;
-    const width = cv.parentElement.clientWidth - 2;
-    const height = 250;
-    cv.width = width * dpr;
-    cv.height = height * dpr;
-    cv.style.width = width + 'px';
-    cv.style.height = height + 'px';
+    const width = cv.clientWidth;
+    const height = cv.clientHeight || 270;
+    if (!width) return;
+    cv.width = Math.round(width * dpr);
+    cv.height = Math.round(height * dpr);
 
     const ctx = cv.getContext('2d');
-    ctx.scale(dpr, dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const art = document.querySelector('article.article') || document.documentElement;
     const cs = getComputedStyle(art);
@@ -476,9 +478,10 @@ Explore this contrast interactively below: compare the **Star** (fast consensus,
     ctx.fillText('+' + yMax.toFixed(1), padL - 6, padT + 4);
     ctx.fillText('0 (μ)', padL - 6, yOf(0) + 4);
     ctx.fillText('-' + yMax.toFixed(1), padL - 6, padT + plotH + 4);
-    ctx.textAlign = 'center';
+    ctx.textAlign = 'left';
     ctx.fillText('t = 0', padL, height - 8);
-    ctx.fillText('t = ' + steps, padL + plotW - 14, height - 8);
+    ctx.textAlign = 'right';
+    ctx.fillText('t = ' + steps, padL + plotW, height - 8);
 
     const kind = sel.value;
     for (let i = 0; i < N; i++) {
@@ -490,20 +493,24 @@ Explore this contrast interactively below: compare the **Star** (fast consensus,
         else ctx.lineTo(px, py);
       }
       if (kind === 'star' && i === 0) {
+        ctx.setLineDash([]);
         ctx.strokeStyle = topicColor;
         ctx.lineWidth = 2.6;
         ctx.globalAlpha = 1;
       } else if (kind === 'homophily') {
+        ctx.setLineDash(i < N / 2 ? [] : [4, 3]);
         ctx.strokeStyle = i < N / 2 ? topicColor : muted;
         ctx.lineWidth = 1.3;
         ctx.globalAlpha = 0.7;
       } else {
+        ctx.setLineDash([]);
         ctx.strokeStyle = topicColor;
         ctx.lineWidth = 1.2;
         ctx.globalAlpha = 0.45;
       }
       ctx.stroke();
     }
+    ctx.setLineDash([]);
     ctx.globalAlpha = 1;
 
     const last = history[history.length - 1];
@@ -539,7 +546,7 @@ $$
 \Lambda_t(\theta) = T \Lambda_{t-1}(\theta) + \ell_t(\theta).
 $$
 
-> **Theorem 7 (Log-Linear Learning; Molavi, Tahbaz-Salehi & Jadbabaie, 2018).** Suppose T is strongly connected and aperiodic with stationary distribution s, priors have full support, and the network is **globally identifiable**: for every $$\theta \neq \theta^*$$, at least one agent i has $$D_{\mathrm{KL}}(f_i^* \,\|\, f_i(\cdot \mid \theta)) > 0$$. Then $$\mu_{i,t}(\theta^*) \to 1$$ almost surely for all i, at exact exponential rate
+> **Theorem 7 (Log-Linear Learning; Molavi, Tahbaz-Salehi & Jadbabaie, 2018).** Suppose T is strongly connected and aperiodic with stationary distribution s, priors have full support, and the network is **globally identifiable**: for every $$\theta \neq \theta^*$$, at least one agent i has $$D_{\mathrm{KL}}\big(f_i(\cdot \mid \theta^*) \,\|\, f_i(\cdot \mid \theta)\big) > 0$$. Then $$\mu_{i,t}(\theta^*) \to 1$$ almost surely for all i, at exact exponential rate
 >
 > $$
 > \lim_{t \to \infty} \frac{1}{t} \log \frac{\mu_{i,t}(\theta)}{\mu_{i,t}(\theta^*)} = -\sum_{j=1}^n s_j \, D_{\mathrm{KL}}\big(f_j(\cdot \mid \theta^*) \,\|\, f_j(\cdot \mid \theta)\big) \qquad \text{a.s.}
